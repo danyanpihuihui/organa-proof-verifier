@@ -35,7 +35,11 @@ OTHER_CONTROLLER = "bc1pother0000000000000000000000000000000000000000"
 ACCOUNT = "0xB12d25a800659D909D52Dd07EFcD9239175aec9c"
 OTHER_ACCOUNT = "0x9999999999999999999999999999999999999999"
 MANIFEST = "sha256:" + "e" * 64
-ISSUED = datetime(2026, 9, 19, 12, 0, 0, tzinfo=timezone.utc)
+ISSUED = datetime.now(timezone.utc).replace(microsecond=0) - timedelta(hours=1)
+# Anchored to the present, not a hard-coded 2026-09-19. Documents built from this
+# fixture carry expires_at_utc derived from it plus the default TTL, so once that
+# TTL elapsed every verification test failed with document-expired for reasons that
+# had nothing to do with the code under test. One hour back keeps it inside its window.
 DELEGATION_FILE_HASH = "sha256:" + "a" * 64
 
 

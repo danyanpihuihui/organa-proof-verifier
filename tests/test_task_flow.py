@@ -33,7 +33,11 @@ REQUESTER = "bc1prequester0000000000000000000000000000000000"
 AGENT = "bc1pagent00000000000000000000000000000000000000"
 OTHER_AGENT = "bc1pother0000000000000000000000000000000000000"
 PAYOUT = "0x1111111111111111111111111111111111111111"
-ISSUED = datetime(2026, 9, 19, 12, 0, 0, tzinfo=timezone.utc)
+ISSUED = datetime.now(timezone.utc).replace(microsecond=0) - timedelta(hours=1)
+# Anchored to the present, not a hard-coded 2026-09-19. Documents built from this
+# fixture carry expires_at_utc derived from it plus the default TTL, so once that
+# TTL elapsed every verification test failed with document-expired for reasons that
+# had nothing to do with the code under test. One hour back keeps it inside its window.
 SHA = "sha256:" + "a" * 64
 ARTIFACT_SHA = "sha256:" + "7" * 64
 

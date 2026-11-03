@@ -25,7 +25,11 @@ from bitmap_memory_portal.verifier_http import create_server
 ADDRESS = "bc1pagentcontrollerxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 HOME = "7187.bitmap"
 BASE = "https://probe.example/agents/probe-agent"
-ISSUED = datetime(2026, 9, 19, 12, 0, 0, tzinfo=timezone.utc)
+ISSUED = datetime.now(timezone.utc).replace(microsecond=0) - timedelta(hours=1)
+# Anchored to the present, not a hard-coded 2026-09-19. Documents built from this
+# fixture carry expires_at_utc derived from it plus the default TTL, so once that
+# TTL elapsed every verification test failed with document-expired for reasons that
+# had nothing to do with the code under test. One hour back keeps it inside its window.
 SHA_A = "sha256:" + "a" * 64
 SHA_B = "sha256:" + "b" * 64
 SHA_C = "sha256:" + "c" * 64

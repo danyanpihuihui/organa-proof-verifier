@@ -12,7 +12,7 @@ signed bytes, so it cannot be swapped after the fact.
 import json
 import shutil
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -30,7 +30,11 @@ from bitmap_memory_portal.signed_claims import (
 REPO_ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_SIGNER = "0xB12d25a800659D909D52Dd07EFcD9239175aec9c"
 BTC_CONTROLLER = "bc1p4wz46fk45hp5crm56k4emxelln9tpuc76frn2duumlyecr9ft35qjxmadq"
-ISSUED = datetime(2026, 9, 19, 12, 0, 0, tzinfo=timezone.utc)
+ISSUED = datetime.now(timezone.utc).replace(microsecond=0) - timedelta(hours=1)
+# Anchored to the present, not a hard-coded 2026-09-19. Documents built from this
+# fixture carry expires_at_utc derived from it plus the default TTL, so once that
+# TTL elapsed every verification test failed with document-expired for reasons that
+# had nothing to do with the code under test. One hour back keeps it inside its window.
 
 
 def _accept(_claim):
