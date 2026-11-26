@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Mapping
 from urllib.parse import unquote, urlparse
 
+from .bitcoin_weekly_proofs import verify_weekly_proof_index
 from .proof_verifier import (
     health_response,
     resolve_cell,
@@ -52,6 +53,7 @@ def create_server(
     verify_task_func: Callable[[Any], Dict[str, Any]] = verify_task,
     verify_delegation_func: Callable[[Any], Dict[str, Any]] = verify_delegation,
     verify_consensus_func: Callable[[Any], Dict[str, Any]] = verify_consensus_payload,
+    verify_weekly_index_func: Callable[[Any], Dict[str, Any]] = verify_weekly_proof_index,
     resolver_urls: Mapping[str, str] | None = None,
     max_request_bytes: int = _DEFAULT_MAX_REQUEST_BYTES,
     cors_origins: list[str] | tuple[str, ...] | None = None,
@@ -213,6 +215,10 @@ def create_server(
                 return
             if parsed.path == "/v1/verify/consensus":
                 result = verify_consensus_func(value)
+                self._send(_http_status(result), result)
+                return
+            if parsed.path == "/v1/verify/bitcoin-weekly-index":
+                result = verify_weekly_index_func(value)
                 self._send(_http_status(result), result)
                 return
             if parsed.path == "/v1/verify/package":

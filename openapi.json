@@ -413,6 +413,55 @@
         }
       }
     },
+    "/v1/verify/bitcoin-weekly-index": {
+      "post": {
+        "operationId": "verifyBitcoinWeeklyIndex",
+        "summary": "Verify a strictly Bitcoin-L1-backed weekly commitments proof index",
+        "description": "Validates schema, strict privacy boundary (no fiat balance amounts, sampled trade details, or local paths), monotonic Bitcoin block heights, parent 7187.bitmap verification flags, commitment-reveal linkage, and summary counts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Weekly commitments index valid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Weekly commitments index invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/verify/consensus": {
       "post": {
         "summary": "Evaluate cross-agent consensus across multiple task submissions",
